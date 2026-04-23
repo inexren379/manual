@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meta広告 自分用運用マニュアル v2</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Hiragino Sans', 'Noto Sans JP', sans-serif; background: #f7f6f3; color: #1a1a1a; font-size: 15px; line-height: 1.7; }
+  .cover { background: #1a1a1a; color: #fff; padding: 60px 40px 50px; }
+  .cover h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 8px; }
+  .cover p { color: #888; font-size: 13px; }
+  .cover .tag { display: inline-block; background: #333; color: #aaa; font-size: 11px; padding: 3px 10px; border-radius: 20px; margin-right: 6px; margin-top: 12px; }
+  nav { background: #fff; border-bottom: 1px solid #e8e5e0; padding: 0 40px; display: flex; gap: 0; overflow-x: auto; position: sticky; top: 0; z-index: 100; }
+  nav a { display: block; padding: 14px 16px; font-size: 13px; color: #666; text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; }
+  nav a:hover, nav a.active { color: #1a1a1a; border-bottom-color: #1a1a1a; }
+  .container { max-width: 860px; margin: 0 auto; padding: 40px 40px 80px; }
+  section { display: none; }
+  section.active { display: block; }
+  h2 { font-size: 22px; font-weight: 700; margin-bottom: 6px; padding-bottom: 12px; border-bottom: 2px solid #1a1a1a; }
+  h3 { font-size: 16px; font-weight: 700; margin: 28px 0 10px; color: #1a1a1a; }
+  h4 { font-size: 14px; font-weight: 700; margin: 16px 0 6px; color: #444; }
+  p { margin-bottom: 10px; color: #333; }
+  .lead { font-size: 13px; color: #888; margin-bottom: 28px; }
+  .card { background: #fff; border: 1px solid #e8e5e0; border-radius: 10px; padding: 20px 24px; margin-bottom: 16px; }
+  .card-title { font-size: 13px; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+  .rule { background: #1a1a1a; color: #fff; border-radius: 8px; padding: 16px 20px; margin-bottom: 12px; }
+  .rule-num { font-size: 11px; color: #666; margin-bottom: 4px; }
+  .rule-text { font-size: 15px; font-weight: 700; }
+  .rule-sub { font-size: 13px; color: #aaa; margin-top: 6px; line-height: 1.6; }
+  .flow { display: flex; flex-direction: column; gap: 0; }
+  .flow-item { display: flex; align-items: flex-start; gap: 16px; padding: 14px 0; border-bottom: 1px solid #f0ede8; }
+  .flow-item:last-child { border-bottom: none; }
+  .flow-num { width: 28px; height: 28px; min-width: 28px; background: #1a1a1a; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; margin-top: 2px; }
+  .flow-content h4 { margin: 0 0 4px; font-size: 14px; }
+  .flow-content p { margin: 0; font-size: 13px; color: #555; }
+  .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .metric-card { background: #fff; border: 1px solid #e8e5e0; border-radius: 10px; padding: 16px; }
+  .metric-label { font-size: 11px; color: #888; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .metric-val { font-size: 22px; font-weight: 700; color: #1a1a1a; }
+  .metric-note { font-size: 12px; color: #888; margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
+  th { text-align: left; padding: 8px 12px; background: #f7f6f3; font-weight: 600; border-bottom: 2px solid #e8e5e0; }
+  td { padding: 10px 12px; border-bottom: 1px solid #f0ede8; vertical-align: top; }
+  .highlight-box { background: #fffbf0; border: 1px solid #f0c860; border-radius: 8px; padding: 16px 20px; margin: 16px 0; }
+  .highlight-box.danger { background: #fff5f5; border-color: #f0a0a0; }
+  .highlight-box.info { background: #f0f7ff; border-color: #90c0f0; }
+  .highlight-box.success { background: #f0fff4; border-color: #90d0a0; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } .container { padding: 24px 20px 60px; } nav { padding: 0 20px; } .cover { padding: 40px 20px 36px; } }
+  .checklist { list-style: none; }
+  .checklist li { padding: 8px 0; border-bottom: 1px solid #f0ede8; font-size: 14px; display: flex; align-items: flex-start; gap: 10px; }
+  .checklist li::before { content: '□'; font-size: 16px; color: #ccc; min-width: 20px; }
+  .checklist li:last-child { border-bottom: none; }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .tag-item { background: #f0ede8; color: #444; font-size: 12px; padding: 4px 12px; border-radius: 20px; }
+  .decision-tree { background: #fff; border: 1px solid #e8e5e0; border-radius: 10px; padding: 20px; margin: 16px 0; }
+  .dt-row { display: flex; align-items: stretch; gap: 12px; margin-bottom: 12px; }
+  .dt-q { background: #f7f6f3; border-radius: 6px; padding: 10px 14px; font-size: 13px; font-weight: 600; flex: 1; }
+  .dt-yes { background: #e8f5e9; border-radius: 6px; padding: 10px 14px; font-size: 13px; color: #2e7d32; flex: 1; }
+  .dt-no { background: #ffebee; border-radius: 6px; padding: 10px 14px; font-size: 13px; color: #c62828; flex: 1; }
+  .arrow { color: #aaa; font-size: 20px; display: flex; align-items: center; }
+  hr { border: none; border-top: 1px solid #e8e5e0; margin: 28px 0; }
+  .new-badge { display: inline-block; background: #1a1a1a; color: #fff; font-size: 10px; padding: 2px 7px; border-radius: 4px; margin-left: 6px; vertical-align: middle; font-weight: 700; letter-spacing: 0.5px; }
+  .update-badge { display: inline-block; background: #e65100; color: #fff; font-size: 10px; padding: 2px 7px; border-radius: 4px; margin-left: 6px; vertical-align: middle; font-weight: 700; letter-spacing: 0.5px; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Meta広告 自分用運用マニュアル</h1>
+  <p>杉江コンサル（2024.10〜2026.04）全15回の知見まとめ　v2</p>
+  <div>
+    <span class="tag">クラファン案件</span>
+    <span class="tag">かれいどスコープ</span>
+    <span class="tag">内製化用</span>
+    <span class="tag">2026.04更新</span>
+  </div>
+</div>
+
+<nav>
+  <a href="#" class="active" onclick="show('principles', this)">大原則</a>
+  <a href="#" onclick="show('flow', this)">判断フロー</a>
+  <a href="#" onclick="show('creative', this)">クリエイティブ</a>
+  <a href="#" onclick="show('lp', this)">LP戦略</a>
+  <a href="#" onclick="show('setup', this)">出行設定</a>
+  <a href="#" onclick="show('hearing', this)">ヒアリング</a>
+  <a href="#" onclick="show('algo', this)">アルゴリズム</a>
+  <a href="#" onclick="show('newclient', this)">新規案件</a>
+  <a href="#" onclick="show('checklist', this)">チェックリスト</a>
+</nav>
+
+<div class="container">
+
+<!-- ===== 大原則 ===== -->
+<section id="principles" class="active">
+  <h2>大原則</h2>
+  <p class="lead">これを忘れたら全部ズレる。迷ったら必ず戻る3つ。</p>
+
+  <div class="rule">
+    <div class="rule-num">原則 01</div>
+    <div class="rule-text">最初から正解を決めない</div>
+    <div class="rule-sub">仮説は立てていい。でも判断は必ず数値が出てから。「このクリエイティブはいい」は感想。数値が出るまでは全部仮説。可能性を考慮して検証はOK、判断は必ず数値で。</div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-num">原則 02</div>
+    <div class="rule-text">判断は必ず数値で。感情を乗せない。</div>
+    <div class="rule-sub">CPAが良ければ他の指標が悪くても基準クリア。CPMが高かろうとCTRが低かろうと、CPAクリアしていればOK。AIが予算を寄せた＝優秀ではない。全て数値で判断する。</div>
+  </div>
+
+  <div class="rule">
+    <div class="rule-num">原則 03</div>
+    <div class="rule-text">良い数値はいじらない</div>
+    <div class="rule-sub">目標ラインをクリアしている広告を止める理由は今全くない。最適化が崩れる行動（停止・再開・日予算変更・クリエイティブ追加）はすべてリスクを理解した上で。</div>
+  </div>
+
+  <hr>
+  <h3>数値を見る順番（絶対に守る）</h3>
+  <div class="card">
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-num">1</div>
+        <div class="flow-content">
+          <h4>CPA（最初に見る絶対軸）</h4>
+          <p>ここがクリアしていなければ何も始まらない。CPM・CTR・CPCはCPAが悪い時に見る中間指標。他を見るのはCPAがNGの時だけ。</p>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-num">2</div>
+        <div class="flow-content">
+          <h4>ファネル移行率 + 移行単価（両方セット）</h4>
+          <p>FN1→FN2の移行率と移行単価を両方確認。FN2まで行けばSLへの移行率は高い傾向。FN1で離脱が多ければFN1〜2間の問題。CPAだけ良くてもFNがダメなら「安く薄い客を取っているだけ」。</p>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-num">3</div>
+        <div class="flow-content">
+          <h4>CVR（成約率）・ROAS</h4>
+          <p>後ろまで繋がってるか確認。目標：ROAS100%超。どこかの数値が未達なら必ずどこかで詰まっている。全数値がクリアしていれば100%売上は立つはず。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+  <h3>目標数値リファレンス（クラファン案件）</h3>
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-label">目標CPA</div>
+      <div class="metric-val">5,000円</div>
+      <div class="metric-note">他CR検証時は3,000円以内で判断</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">限界CPA</div>
+      <div class="metric-val">5,000円</div>
+      <div class="metric-note">これ超えたら停止対象</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">FN2移行率最低ライン</div>
+      <div class="metric-val">20%</div>
+      <div class="metric-note">限界ライン70%、目標80%</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">判断消化額の目安</div>
+      <div class="metric-val">CPA×2倍</div>
+      <div class="metric-note">例：CPA5,000円なら1万円消化で判断</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">当たりCR基準</div>
+      <div class="metric-val">35万円消化・1件着金・ROAS100%</div>
+      <div class="metric-note">超当たりは100万・5件・ROAS110%+</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">管理画面と実数の乖離</div>
+      <div class="metric-val">60%以上</div>
+      <div class="metric-note">CTAタップ数の60%以上が実登録されれば良好</div>
+    </div>
+  </div>
+
+  <hr>
+  <h3>デッドライン設定の考え方 <span class="new-badge">NEW</span></h3>
+  <div class="highlight-box">
+    <p><strong>「それでもダメ」の判断基準は必ず事前に決める。</strong> 判断軸は「期間」か「消化金額」のどちらか。例：1ヶ月経っても目標未達、または15万使っても買い取り申し込みが0件なら施策を見直す、など。</p>
+    <p style="margin-top:8px; font-size:13px;">資金が無限でないため、使える広告費の上限をデッドラインとして設定し、その中で施策を割り振っていく。グダグダ続けて負債だけ積まれるのが最悪のパターン。</p>
+  </div>
+</section>
+
+<!-- ===== 判断フロー ===== -->
+<section id="flow">
+  <h2>数値判断フロー</h2>
+  <p class="lead">出行後はこの順番で精査する。感覚で動かない。</p>
+
+  <h3>精査の基本ロジック</h3>
+  <div class="decision-tree">
+    <div class="dt-row">
+      <div class="dt-q">① CPAは目標ラインをクリアしているか？</div>
+    </div>
+    <div class="dt-row">
+      <div class="dt-yes">✓ YES → ファネル移行率・移行単価を確認</div>
+      <div class="arrow">→</div>
+      <div class="dt-no">✗ NO → 検証クリエイティブが残っているか確認。なければターゲット変更or停止。</div>
+    </div>
+    <div class="dt-row">
+      <div class="dt-q">② FN移行率・移行単価はクリアしているか？（両方確認）</div>
+    </div>
+    <div class="dt-row">
+      <div class="dt-yes">✓ YES → PDCAサイクルへ。ボス貯めながら次のセット準備。</div>
+      <div class="arrow">→</div>
+      <div class="dt-no">✗ NO → ギリギリNGか全くNGかで対処変わる。要因特定へ。</div>
+    </div>
+    <div class="dt-row">
+      <div class="dt-q">③ FNがNGの場合：要因はLP or オーディエンス or クリエイティブ？</div>
+    </div>
+    <div class="dt-row">
+      <div class="dt-yes">LP問題 → LP変更して①から（最大の影響）</div>
+      <div class="arrow">→</div>
+      <div class="dt-no">CR問題 → FN2訴求のCRに変更して①から</div>
+    </div>
+  </div>
+
+  <h3>改善の優先順位</h3>
+  <div class="highlight-box">
+    <p><strong>影響力の大きさ：LP ＞ オーディエンス ＞ クリエイティブ</strong></p>
+    <p style="font-size:13px; margin-top:6px;">着手順は逆（CRから先に試す）。ただし売れていない状態でLPをライトにするのは逆効果。売れていない = LP・ファネルを濃くする方向で改善する。</p>
+  </div>
+
+  <h3>LPとファネルの問題切り分け <span class="new-badge">NEW</span></h3>
+  <div class="card">
+    <table>
+      <tr><th>症状</th><th>要因の仮説</th><th>対処</th></tr>
+      <tr><td>CPAは安いがFN移行率が低い</td><td>広告のフックがクラファンを隠していて「なんだクラファンか」で離脱</td><td>LP冒頭でクラファンを明示。広告でも種明かし。</td></tr>
+      <tr><td>FN2まで行ってもSLで成約しない</td><td>お金がない層が来ている、または単価・クロージングの問題</td><td>LP文言からネガティブな金銭訴求を外す。アンケートで客層確認。</td></tr>
+      <tr><td>管理画面CVと実数が乖離（50%以下）</td><td>クリック中・エルメ2段階登録・CTAのわかりにくさ</td><td>LINEアイコン追加、登録手順セクション追加、ファーストビューCTAをスクロール移動に変更。</td></tr>
+      <tr><td>写真査問・買い取り申し込みが来ない</td><td>ライトな層が来ている、またはLINEステップで熱量が下がっている</td><td>LPの訴求を具体化・ディープに。ステップで実績・声を早めに見せる。</td></tr>
+    </table>
+  </div>
+
+  <h3>予算配分（当たりが見つかった後）</h3>
+  <div class="card">
+    <table>
+      <tr><th>用途</th><th>配分目安</th><th>備考</th></tr>
+      <tr><td>当たり訴求（継続）</td><td>50%</td><td>触らず維持。ボス貯める優先。</td></tr>
+      <tr><td>横展開（バリエーション）</td><td>20〜30%</td><td>当たり確認後に実施。LP変更時は横展開フェーズではなく再検証フェーズになる。</td></tr>
+      <tr><td>新規検証</td><td>20〜30%</td><td>常に次の当たりを探す。疲弊前に育てておく。</td></tr>
+    </table>
+  </div>
+
+  <h3>予算増額・セット複製のルール <span class="update-badge">更新</span></h3>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">増額する時</div>
+      <p style="font-size:13px;">1日最大20%以内。24時間おいて安定確認後また増額。急に大きく増やしたい場合は元セットを触らず「複製セット」を別に作る。元のデータは守られる。</p>
+    </div>
+    <div class="card">
+      <div class="card-title">数値が悪化した時</div>
+      <p style="font-size:13px;">パフォーマンスが落ちたセットに新CRを追加してリフレッシュするのはあり。悪化した時にこそ最適化を意図的に崩す価値がある。良い数値の時に崩すのはNG。</p>
+    </div>
+  </div>
+
+  <h3>1件売れた時の動き方 <span class="new-badge">NEW</span></h3>
+  <div class="highlight-box">
+    <p><strong>1件売れた → 横展開ではなく「ボス貯め」が最優先。</strong></p>
+    <p style="font-size:13px; margin-top:6px;">たまたまの可能性がある。売れたセットの予算をそのまま維持してボスを貯める。横展開や新規追加はその後。3件以上で初めて「売れるセット」と断定して拡大を検討する。どちらかというと複製セットで増額する方が最適化を守れる。</p>
+  </div>
+
+  <h3>アンケート活用 <span class="new-badge">NEW</span></h3>
+  <div class="card">
+    <p style="font-size:13px;">どこで詰まっているか分からない時はアンケートで客層を確認する。「見込みの高い客が来ているか」が分かるアンケートをFN前に設置。来ていれば後ろのファネル改善、来ていなければ広告・LPから根本的に修正。闇雲に施策を打ち続けるとコストだけかかる。電話・コメント・LINEのやり取りも客層判断の材料になる。</p>
+  </div>
+</section>
+
+<!-- ===== クリエイティブ ===== -->
+<section id="creative">
+  <h2>クリエイティブ戦略</h2>
+  <p class="lead">素急（訴求軸）の選択がCPAの大半を決める。デザインよりライティング。</p>
+
+  <h3>素急軸の8分類</h3>
+  <div class="tag-list">
+    <span class="tag-item">ベネフィット</span>
+    <span class="tag-item">悩み・課題</span>
+    <span class="tag-item">社会的証明</span>
+    <span class="tag-item">特徴・差別化</span>
+    <span class="tag-item">ソリューション</span>
+    <span class="tag-item">クイズ・質問型</span>
+    <span class="tag-item">ストーリー</span>
+    <span class="tag-item">指摘・挑発型</span>
+  </div>
+
+  <h3>動画フックの5パターン</h3>
+  <div class="card">
+    <table>
+      <tr><th>タイプ</th><th>例（クラファン案件）</th></tr>
+      <tr><td>新事実型</td><td>「クラウドファンディングでビジネスできるって知ってましたか？」</td></tr>
+      <tr><td>ストーリー型</td><td>「月給22万円から、この出会いで人生変わった話」</td></tr>
+      <tr><td>ターゲットコール型</td><td>「副業探してる〇〇の方へ」</td></tr>
+      <tr><td>問いかけ型</td><td>「今まで副業、全部リスクありましたよね？」</td></tr>
+      <tr><td>比較・対比型</td><td>「物販・Uber・転売…全部試してダメだった人へ」</td></tr>
+    </table>
+  </div>
+
+  <h3>動画構成のテンプレ</h3>
+  <div class="flow">
+    <div class="flow-item">
+      <div class="flow-num">1</div>
+      <div class="flow-content">
+        <h4>フック（冒頭3秒）</h4>
+        <p>新事実・ターゲットコール・問いかけで引く。静止画で当たったフック要素をそのまま転用可。中盤以降の構成は案件共通で使い回せる。</p>
+      </div>
+    </div>
+    <div class="flow-item">
+      <div class="flow-num">2</div>
+      <div class="flow-content">
+        <h4>中盤：共感→煽り→信頼</h4>
+        <p>「こういう悩みありますよね」→「今のままだと〇〇」→「実はこれで解決できます」。PAS構成。ここは案件の中身の説明になるので使い回しやすい。</p>
+      </div>
+    </div>
+    <div class="flow-item">
+      <div class="flow-num">3</div>
+      <div class="flow-content">
+        <h4>後半：CTA</h4>
+        <p>「今だけ無料公開してます」「詳しくはLINEで」。シンプルに。</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>横展開のルール</h3>
+  <div class="highlight-box">
+    <p><strong>横展開は「当たりが確定してから」かつ「LP変更なし」が前提。</strong></p>
+    <p style="margin-top:8px; font-size:13px;">LP変更時は前提が崩れるため横展開フェーズではなく再検証フェーズになる。横展開の方法：雰囲気・色・文字だけ少し変える。AIに「同じクリエイティブ」と認識されないための最低限の変更でOK。当たっていないものを横展開しても意味がない。</p>
+  </div>
+
+  <h3>静止画と動画の関係</h3>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">静止画が先</div>
+      <p style="font-size:13px;">まず静止画で素急を検証。CPAが安く取れるか確認してから動画へ。当たった素の冒頭3秒に転用が効率的。コストをかける前に静止画でコンセプト検証。</p>
+    </div>
+    <div class="card">
+      <div class="card-title">動画が強い場面</div>
+      <p style="font-size:13px;">ビジネスの仕組み説明が必要な案件は動画が有利。ただし内容が同じなら客層は変わらない。動画にすれば質が変わるわけではない。</p>
+    </div>
+  </div>
+
+  <h3>精査の優先順位 <span class="update-badge">更新</span></h3>
+  <div class="card">
+    <p style="font-size:13px;"><strong>予算が寄っていないCRは見ない。</strong> 精査コストの無駄。予算が寄っているものだけ精査対象にする。予算が寄っていないCRは「取れないCR」ではなく「まだ試せていないCR」。止める理由がなければそのまま稼働させておけばよい。</p>
+    <p style="font-size:13px; margin-top:8px;">精査の単位：キャンペーン → 広告セット → 広告の順で大きい単位から落とし込む。</p>
+  </div>
+
+  <h3>クリエイティブ制作ツール</h3>
+  <table>
+    <tr><th>用途</th><th>ツール</th><th>備考</th></tr>
+    <tr><td>静止画・LP画像制作</td><td>Imagen 3 Pro（Gemini）</td><td>1時間で10個作成可。デザイナー不要。</td></tr>
+    <tr><td>バナー</td><td>Canva</td><td>ライティングが7割。デザイン品質より文言。</td></tr>
+    <tr><td>競合リサーチ</td><td>Facebookライブラリ</td><td>同カテゴリの広告素を確認。</td></tr>
+    <tr><td>デザインインスピレーション</td><td>Pinterest</td><td>ビジュアルのストック探し。</td></tr>
+  </table>
+
+  <h3>審査対策 <span class="update-badge">更新</span></h3>
+  <div class="card">
+    <table>
+      <tr><th>リスク高</th><th>理由・対処</th></tr>
+      <tr><td>金額表記（150万円以上、月7桁など）</td><td>稼げる系と判断される。審査落ちたら削除して変更。</td></tr>
+      <tr><td>1万円札・ドル札などの現金画像</td><td>広告ポリシー上リスク高。イラストや実績数値に変更。</td></tr>
+      <tr><td>「最低〇〇万円稼げる」表現</td><td>確約表現はNG。個人差あり・個人の感想として注記。</td></tr>
+      <tr><td>再生できない再生ボタン</td><td>虚偽表記扱い。落ちるケースは少ないが知っておく。</td></tr>
+      <tr><td>YouTube案件</td><td>無型商材は基本アウトと宣言しているが出している人は多い。金額表記は特に厳しい。1日で審査結果が出る。</td></tr>
+    </table>
+    <p style="font-size:12px; margin-top:8px; color:#888;">審査戦略：まず文言だけで審査テスト → 通過確認後にデザイン依頼。審査NGの可能性はクライアントに事前ジャブ打ちしておく。</p>
+  </div>
+</section>
+
+<!-- ===== LP戦略 ===== -->
+<section id="lp">
+  <h2>LP戦略</h2>
+  <p class="lead">LPが書いている人が来る。これが全ての前提。</p>
+
+  <h3>LPとターゲット訴求の法則</h3>
+  <div class="highlight-box danger">
+    <p><strong>LPに書いてある人が来る。お金ない文言を書けばお金ない層が来る。</strong></p>
+    <p style="margin-top:8px; font-size:13px;">スピ系の不幸訴求でスピ系の悩みある人が来る。サブスク整理・ランチ節約などネガティブな金銭訴求を書けばその層が来る。これは広告の問題ではなくLPの問題。</p>
+  </div>
+
+  <h3>売れていない時のLP方針</h3>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">やるべき方向（ディープ化）</div>
+      <p style="font-size:13px;">売れていない = 見込みの高い客が来ていない可能性が高い。LPをより具体的・濃くして対象者を絞る。誰に向けたものかを明確に記載すると客層が改善するケースあり（例：「起業3年目の方向け」と書いたら急にCPA下がって売れた）。</p>
+    </div>
+    <div class="card">
+      <div class="card-title">やってはいけない方向（ライト化）</div>
+      <p style="font-size:13px;">売れていないのにLPをライトにするのは逆効果。ライトにする = 対象を広げる = 薄い客が来やすくなる。売れているフェーズで予算を拡大したい時に行う施策。</p>
+    </div>
+  </div>
+
+  <h3>ファーストビューで70%が決まる</h3>
+  <div class="card">
+    <p style="font-size:13px;">LP見てる人はファーストビューで70%ほど登録するかどうかを決める。CTAボタンを下げて「読ませてから登録」させる設計にする場合、そこまで誘導するクリエイティブを作る必要がある（クリエイティブ→LPまで読む→登録の同線を設計する）。</p>
+  </div>
+
+  <h3>動画LP（ビデオLPとも）の考え方 <span class="new-badge">NEW</span></h3>
+  <div class="card">
+    <p style="font-size:13px;"><strong>動画LPは教育のための施策。後ろのファネルを短縮できる代わりにCPAが高くなる。</strong></p>
+    <p style="font-size:13px; margin-top:8px;">時代の流れ：1時間×3本の教育 → 20分×3本 → 1本のみ → 動画LP → ワンステップ動画と短縮化が進んでいる。動画LPを使うなら後ろのファネルを極端に短縮してセールスに直結させる構造にする。LP全体を動画で教育して直接セールスに繋ぐ設計が道。パワポ+ナレーションでも効果あり（クオリティよりも内容と構造）。</p>
+  </div>
+
+  <h3>LINE乖離（CTAタップ数と実登録数のズレ）対策 <span class="new-badge">NEW</span></h3>
+  <div class="card">
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-num">1</div>
+        <div class="flow-content">
+          <h4>CTAボタンにLINEアイコンと文言を追加（マスト）</h4>
+          <p>「LINEで友達追加する」と明記。押した先がLINEだと分かればクリック中が減る。</p>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-num">2</div>
+        <div class="flow-content">
+          <h4>登録手順セクションを追加</h4>
+          <p>「ボタンを押すとこんな画面が出ます → ここを押すと登録完了」という2ステップをスクショ付きで記載。安心感を与えて離脱を防ぐ。</p>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-num">3</div>
+        <div class="flow-content">
+          <h4>ファーストビューのCTAのみスクロール移動に設定</h4>
+          <p>FVのCTAを押すと下の2個目のCTAに飛ばす設定にする。2回クリックさせることでクリック中を排除し、本当に興味がある人のみ登録へ。</p>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-num">4</div>
+        <div class="flow-content">
+          <h4>CTAボタンをより下に配置</h4>
+          <p>しっかり読んだ上でボタンを表示させる。登録率は下がるがFNへの見込み度は上がる。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>LP変更時の注意点</h3>
+  <div class="highlight-box">
+    <p><strong>LP変更 = 横展開フェーズが終了して再検証フェーズになる。</strong></p>
+    <p style="font-size:13px; margin-top:6px;">ファーストビュー変更だけで別案件扱いになるほど影響大。変更後は既存CRとの組み合わせで改めて検証が必要。LP変更前提で横展開を計画している場合は順番に注意。</p>
+  </div>
+</section>
+
+<!-- ===== 出行設定 ===== -->
+<section id="setup">
+  <h2>出行設定マニュアル</h2>
+  <p class="lead">初回出行時の設定手順と命名ルール。</p>
+
+  <h3>出行前チェック（必須）</h3>
+  <ul class="checklist">
+    <li>GTM設定・PixelID確認（CompleteRegistrationイベント発火確認）</li>
+    <li>ドメイン認証（緑のVerified表示）・自動ウェブサイトマッチングON</li>
+    <li>リダイレクトページ経由のCV計測設定（CTAクリックより安定・管理画面と実数ズレ対策）</li>
+    <li>広告用LPとリダイレクトページのURL分離（パラメーター管理）</li>
+    <li>審査通過確認：先に文言だけで審査テスト → デザイナー依頼の順番</li>
+    <li>Facebookページ認知広告500円/日で先行稼働（アカウント信頼残高）</li>
+    <li>FacebookページのWeekly投稿（信頼残高を貯める）</li>
+    <li>LINEアカウント：広告用URLと他流入を分けて計測（エルメ等で経路別URLを発行）</li>
+    <li>Instagramアカウント連携・オーガニック投稿の準備（広告表示時に6割が確認しに来る）</li>
+  </ul>
+
+  <h3>キャンペーン設定</h3>
+  <div class="card">
+    <table>
+      <tr><th>階層</th><th>設定内容</th></tr>
+      <tr><td>キャンペーン目標</td><td>無型商材・集客系は「リード」。物販・EC系は「売上」。どちらもコンバージョン広告だが配信の質が変わる。</td></tr>
+      <tr><td>広告セット</td><td>コンバージョンイベント・ターゲット・除外設定。命名：「LP名＋ターゲット名」</td></tr>
+      <tr><td>広告</td><td>命名：「LP名＋ターゲット名＋CR番号＋テキスト番号」。1CR1テキスト1見出し対応でデータを精査しやすく。</td></tr>
+    </table>
+  </div>
+
+  <h3>キャンペーン予算 vs 広告セット予算 <span class="new-badge">NEW</span></h3>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">キャンペーン予算（AI任せ）</div>
+      <p style="font-size:13px;">AIがセット間で予算を最適配分。オーディエンスを複数試したい場合・ターゲットが広い場合に向く。結果重視・スピード重視の時に選択。検証データが分散するため精査重視のスタイルには合わない。</p>
+    </div>
+    <div class="card">
+      <div class="card-title">広告セット予算（精査重視）</div>
+      <p style="font-size:13px;">各セットの数値を個別に把握しやすい。どのオーディエンスが良いかを明確にしたい場合。クライアントに正確なデータを見せたい場合。時間はかかるがデータの信憑性が高い。</p>
+    </div>
+  </div>
+
+  <h3>オーディエンス設定 <span class="update-badge">更新</span></h3>
+  <div class="card">
+    <p style="font-size:13px;"><strong>ターゲットはクライアントへのヒアリングで決める。AIに聞いても平均的なことしか返ってこない。</strong></p>
+    <p style="font-size:13px; margin-top:8px;">予算が少ない時は絞る、予算が多い時は広めでAIに任せる。オーディエンスも枯れる（クリエイティブと同様）。「このオーディエンスで検証完了」になったら次を育てておく。</p>
+    <p style="font-size:13px; margin-top:8px;"><strong>新機能：</strong>Meta管理画面でキーワード・フレーズを入力するとAIが関連詳細ターゲットを自動生成する機能が一部アカウントで展開中。「ビンテージ」と入れると関連タグが自動で出てくる。</p>
+  </div>
+
+  <h3>クリエイティブ数の目安</h3>
+  <div class="highlight-box info">
+    <p><strong>1セットあたり：日予算 ÷ 目標CPA × 1.5〜2倍（アンドロメダ以降は8〜12個が理想）</strong></p>
+    <p style="font-size:13px; margin-top:6px;">1日の最低消化額が目標CPA以上になるように日予算を設定する。1日0件CVが続くと最適化が全く進まないため、最低でも1日1件CVが取れる日予算が必要。</p>
+  </div>
+
+  <h3>Instagramオーガニック投稿の重要性 <span class="new-badge">NEW</span></h3>
+  <div class="highlight-box success">
+    <p><strong>広告を見たユーザーの約60%がInstagramアカウントを確認しに来る（業界データ）。</strong></p>
+    <p style="font-size:13px; margin-top:6px;">アカウントが動いていないと信頼されない。週1〜2回のオーガニック投稿はマスト。作成したバナー画像をそのままストーリーに上げるだけでもOK。プロフィール欄にLPリンクを設置するとオーガニックからの流入も生まれる。</p>
+  </div>
+</section>
+
+<!-- ===== ヒアリング ===== -->
+<section id="hearing">
+  <h2>クライアントヒアリング</h2>
+  <p class="lead">初回1時間のヒアリングが素急・LP・ファネルの全土台になる。ターゲット深掘りが最重要。</p>
+
+  <h3>ヒアリング重視ポイント（特にC〜F）</h3>
+  <div class="card">
+    <table>
+      <tr><th>項目</th><th>質問内容</th><th>目的</th></tr>
+      <tr><td><strong>A・B</strong> 基本情報</td><td>ターゲットの性別・年齢・職業・趣味・今の状態</td><td>ペルソナ像を具体化</td></tr>
+      <tr><td><strong>C</strong> 悩み</td><td>ターゲットはどんな悩みを持っているか？</td><td>素急の軸になる</td></tr>
+      <tr><td><strong>D</strong> 試行</td><td>その悩みに対してどう解決しようとしてきたか？</td><td>比較軸・競合把握</td></tr>
+      <tr><td><strong>E</strong> 失敗理由</td><td>なぜその方法では解決しなかったか？</td><td>差別化ポイント</td></tr>
+      <tr><td><strong>F</strong> 解決理由</td><td>なぜこの商品ならその悩みが解決できるか？</td><td>そのままLP文言・素急になる</td></tr>
+    </table>
+  </div>
+
+  <div class="highlight-box">
+    <p><strong>クライアントの熱量が上がる回答箇所 = そのまま素急になる。</strong></p>
+    <p style="font-size:13px; margin-top:6px;">「そうなんだよ！」「こういう人本当に多くて」と語り出したポイントを見逃さない。録画を見返して抜き出す。そこがユーザーが最も共感する部分。</p>
+  </div>
+
+  <h3>数値提案はこちらから</h3>
+  <div class="card">
+    <p style="font-size:13px;"><strong>「CPA500円で取って欲しい」「移行率50%いくよね」などの無茶ぶりをされる前に、シミュレーション表で先提案する。</strong></p>
+    <p style="font-size:13px; margin-top:8px;">予算・CPA・移行率・成約率・商品単価を入れたシートで試算。「予算〇万円、CPA〇円で推移した時、ROAS〇%、利益〇円になります」とクライアントと数値合意してから出行。クライアントに一方的に目標数値を押し付けるのではなく、提案してクライアントの希望も取り入れて共通認識を作る。</p>
+  </div>
+
+  <h3>初回で必ず確認する準備物</h3>
+  <ul class="checklist">
+    <li>広告アカウント（有無・共有or作成）</li>
+    <li>広告用LP・サンクスページ（リダイレクトページ）</li>
+    <li>他流入と広告URLを分けられるか（パラメーター設定）</li>
+    <li>PixelコードとGTMタグの挿入可否（デザイナーの有無確認）</li>
+    <li>リスト・選定素材</li>
+  </ul>
+
+  <h3>初回で先に伝えておくこと</h3>
+  <div class="card">
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-num">A</div>
+        <div class="flow-content">
+          <h4>SNSと広告URLの分離</h4>
+          <p>SNSにLPのURLをそのまま使わないようにお願いする。計測がズレる（クライアントは知らないので必ず初回に伝える）。</p>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-num">B</div>
+        <div class="flow-content">
+          <h4>審査リスクのジャブ打ち</h4>
+          <p>「LP次第では審査が通りにくい文言があるかもしれません」と先に言っておく。後でLP変更をお願いしやすくなる。</p>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-num">C</div>
+        <div class="flow-content">
+          <h4>タグ挿入の必要性を伝える</h4>
+          <p>デザイナーがいる場合は費用・時間がかかる可能性があるため事前通知。Pixelコード・GTMタグを入れてもらう必要があると伝える。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>プロモーターとの連携 <span class="new-badge">NEW</span></h3>
+  <div class="highlight-box">
+    <p><strong>広告の結果はプロモーション全体の流れと連動している。広告だけ良くてもファネルが合っていなければ売れない。</strong></p>
+    <p style="font-size:13px; margin-top:6px;">プロモーターが意図しているターゲット像・ファネルの構成・成約率の想定を最初にヒアリングで把握する。広告側が独自判断でターゲットを設定すると「なんでこういう広告を出したのか」というズレが生まれる。広告は「プロモーターの意図を汲み取った上で出す」のが正しい役割。</p>
+  </div>
+</section>
+
+<!-- ===== アルゴリズム ===== -->
+<section id="algo">
+  <h2>Metaアルゴリズム最新動向</h2>
+  <p class="lead">アンドロメダ対応（2024年後半〜日本でも影響）+ 2026年初頭のアップデート。</p>
+
+  <div class="highlight-box">
+    <p><strong>「誰に届けるか」→「どんな広告を作るか」にシフト。生成AIの発達でCR量産が可能になったため、メタはCRの質と量を重視するアルゴリズムに変えた。</strong></p>
+  </div>
+
+  <h3>旧常識と新常識の比較</h3>
+  <table>
+    <tr><th>項目</th><th>旧（〜2024初頭）</th><th>新（アンドロメダ以降）</th></tr>
+    <tr><td>ターゲット設定</td><td>細かく絞る</td><td>広め設定でOK。AIに任せる。</td></tr>
+    <tr><td>クリエイティブ数</td><td>少なくてOK（バチッとはまれば1個でも）</td><td>1セット8〜12個が理想。素材が少ないとAIが力を発揮できない。</td></tr>
+    <tr><td>横展開</td><td>当たりを横展開すれば他ターゲットでも取れる</td><td>効かなくなってきている</td></tr>
+    <tr><td>AIが予算を寄せた</td><td>そのCRが優秀という証明</td><td>単に初日に安く取れただけの可能性も。必ず数値で判断。</td></tr>
+  </table>
+
+  <h3>アンドロメダ対応の実践</h3>
+  <ul class="checklist">
+    <li>1広告セットに8〜12個のクリエイティブを一斉投下</li>
+    <li>デザイン・素急軸が全部違うものを揃える</li>
+    <li>ターゲットはなるべく広め（アドバンテージプラス検討）</li>
+    <li>横展開（同じ素急の複製）は効果薄。新しい素急で勝負</li>
+    <li>AIが予算を寄せた ≠ 優秀。必ず数値で判断</li>
+  </ul>
+
+  <h3>新機能：オーディエンス自動生成 <span class="new-badge">NEW</span></h3>
+  <div class="card">
+    <p style="font-size:13px;">広告セットの詳細ターゲット設定画面で、キーワード・フレーズ・ハッシュタグを入力すると関連オーディエンスをAIが自動生成する機能が一部アカウントで展開中。「ビンテージ」「クラウドファンディング」などのキーワードを入れるだけで関連タグが大量に出てくる。今後標準搭載される見込み。メタのAI任せへのシフトがさらに加速している。</p>
+  </div>
+
+  <h3>CPMと登録率の関係 <span class="new-badge">NEW</span></h3>
+  <div class="card">
+    <p style="font-size:13px;"><strong>CPMが安い = 広く薄く配信されている状態。</strong> この時、登録率（CTR）は絶対値で見ると低くなりやすい。ただしCPMが安い分でお釣りが来るため、CPAで判断することが重要。「登録率4%は低い」ではなく「このCPM水準での4%なら十分」という相対評価をする。</p>
+  </div>
+
+  <h3>AI寄りへの注意点</h3>
+  <div class="highlight-box danger">
+    <p><strong>AIが予算を寄せたクリエイティブ = 優秀という判断は危険。</strong></p>
+    <p style="font-size:13px; margin-top:6px;">全CRに予算が回って検証が終わったわけではない。インプレッションがかかっていないCRは「取れないCR」ではなく「まだ試せていないCR」。疲弊が来る前に次の広告セットを別で育てておく（延命治療より後継者育成）。</p>
+  </div>
+</section>
+
+<!-- ===== 新規案件 ===== -->
+<section id="newclient">
+  <h2>新規案件の立ち上げ方</h2>
+  <p class="lead">案件ごとに目標数値の立て方が変わる。ゼロから逆算する手順。</p>
+
+  <h3>目標CPA設定の逆算フロー</h3>
+  <div class="flow">
+    <div class="flow-item">
+      <div class="flow-num">1</div>
+      <div class="flow-content">
+        <h4>月の広告費を確認する</h4>
+        <p>クライアントから聞くのではなく、こちらから「適切な予算」を提案する。こちらが主導権を持つ。</p>
+      </div>
+    </div>
+    <div class="flow-item">
+      <div class="flow-num">2</div>
+      <div class="flow-content">
+        <h4>バックエンドからCPAを逆算する</h4>
+        <p>商品単価 × 成約率 × ファネル移行率 で許容CPAを計算。バックエンドが変動する案件（買い取り業など）はまず「月に何件の申し込みが必要か」を確認してから逆算。</p>
+      </div>
+    </div>
+    <div class="flow-item">
+      <div class="flow-num">3</div>
+      <div class="flow-content">
+        <h4>1日の最低消化額を確認する</h4>
+        <p>月予算 ÷ 30日 = 日予算。日予算が目標CPA以下だと1日0CVになる日が続き最適化が進まない。最低でも1日1CVが取れる日予算が必要。不足する場合は予算増額をクライアントに提案する。</p>
+      </div>
+    </div>
+    <div class="flow-item">
+      <div class="flow-num">4</div>
+      <div class="flow-content">
+        <h4>CPA以外の基準値も設定する</h4>
+        <p>CPAだけでなく「〇件の申し込みがあればオッケー」などの後ろの基準値も決める。CPAはクリアしても後ろの数値が未達だと予算増額の提案ができない。</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>予算提案の考え方</h3>
+  <div class="highlight-box info">
+    <p><strong>「5万で試してみる」ではなく、成果を出すための適切な予算を提案する側に回る。</strong></p>
+    <p style="font-size:13px; margin-top:6px;">目標CPA 2,000円、月5万円なら日予算1,666円。1日0〜1CVしか取れず精査が遅くなる。月10万（日予算3,333円）あれば1日2CVが目安になり判断がしやすくなる。「1ヶ月回したデータを見て2ヶ月目は予算を上げましょう」という提案の流れが作りやすい。</p>
+  </div>
+
+  <h3>案件タイプ別の注意点</h3>
+  <div class="card">
+    <table>
+      <tr><th>案件タイプ</th><th>CV目標の立て方</th><th>注意点</th></tr>
+      <tr><td>無型商材（教育・コンサル）</td><td>LINE登録数 → ファネル移行率 → 成約率 → 単価の逆算</td><td>ハウスリストとの比較はNG。熱量が全く違う。</td></tr>
+      <tr><td>買い取り業（B2C）</td><td>LINE登録数 → 査問率（写真送付率） → 買い取り成立率</td><td>単価が変動するためROAS計算が難しい。申し込み件数ベースで目標設定。</td></tr>
+      <tr><td>店舗集客</td><td>来店予約or問い合わせ件数</td><td>地域絞りが必要。Metaは集客に向く（検索意図がある案件はGoogle優位）。</td></tr>
+    </table>
+  </div>
+
+  <h3>媒体選定の考え方 <span class="new-badge">NEW</span></h3>
+  <div class="card">
+    <table>
+      <tr><th>媒体</th><th>向いている案件</th><th>注意点</th></tr>
+      <tr><td>Meta（Instagram / Facebook）</td><td>無型商材・B2C全般。オプトイン系が得意。</td><td>無型商材はFacebook広告ポリシーは通るがYouTubeよりゆるい。</td></tr>
+      <tr><td>YouTube</td><td>仕組みの説明が長い案件。買い取り業（「今すぐ押入れ確認して」的な動画が合う）。</td><td>無型商材は公式アウト扱いだが出している人は多い。金額表記は特に厳しい。リテラシーはMetaより低い傾向。</td></tr>
+      <tr><td>Googleディスプレイ / Yahoo!</td><td>「買いたい・欲しい」意図がある案件（リターゲティング等）</td><td>「売りたい人」に届けるのは苦手。ディスプレイは受動的なので売る意図がある人には刺さりにくい。</td></tr>
+    </table>
+  </div>
+
+  <h3>1ヶ月目の運用方針（新規案件）<span class="new-badge">NEW</span></h3>
+  <div class="highlight-box">
+    <p><strong>1ヶ月目は早期判断をしない。データを取ることを最優先にする。</strong></p>
+    <p style="font-size:13px; margin-top:6px;">「1ヶ月経っても目標未達」または「予算を使い切っても未達」のどちらかをデッドラインとして設定する。初動は8〜12枚のCRを一斉投下してAIに探させる。2週間〜3週間見てから精査する気持ちで運用する。慎重になりすぎてPDCAが止まるのが最悪パターン。</p>
+  </div>
+</section>
+
+<!-- ===== チェックリスト ===== -->
+<section id="checklist">
+  <h2>実務チェックリスト</h2>
+  <p class="lead">場面別に使うチェックリスト。コピーして使う。</p>
+
+  <h3>出行前チェック</h3>
+  <ul class="checklist">
+    <li>キャンペーン・広告セット・広告の命名ルール確認</li>
+    <li>GTM・Pixel設定（CompleteRegistrationイベント確認）</li>
+    <li>ドメイン認証（Verified表示）・自動ウェブサイトマッチングON</li>
+    <li>リダイレクトページ経由のCV計測設定</li>
+    <li>広告用URLとSNS・他流入URLの分離（エルメ等で経路分け）</li>
+    <li>除外オーディエンス設定（リダイレクトページ訪問者）</li>
+    <li>認知広告500円/日で先行稼働</li>
+    <li>審査文言の事前確認（文言だけで先に審査テスト）</li>
+    <li>各ファネルの目標ライン設定（CPA・FN移行率・ROAS・CPA以外の基準値も）</li>
+    <li>Instagramオーガニック投稿の準備（最低週1〜2回）</li>
+    <li>デッドライン設定（期間 or 消化金額）</li>
+  </ul>
+
+  <h3>数値確認（週次）</h3>
+  <ul class="checklist">
+    <li>CPA：目標ラインをクリアしているか（大きな単位から落とし込む：キャン→セット→広告）</li>
+    <li>CPM・CPC：相対的に見る（CPMが安ければ登録率の絶対値は低くても良い）</li>
+    <li>管理画面CVと実数の乖離：CTAタップ数の60%以上が実登録されているか</li>
+    <li>FN1→FN2移行率：最低20%以上か</li>
+    <li>FN2→SL移行率・成約率：極端に低くないか</li>
+    <li>各CRの消化金額：判断消化額（CPA×2倍）に達しているか</li>
+    <li>予算が寄っていないCRは精査対象外（見ない）</li>
+  </ul>
+
+  <h3>CRの精査・停止判断</h3>
+  <ul class="checklist">
+    <li>AIが寄せたCRの数値を個別確認（寄せた = 優秀ではない）</li>
+    <li>CPA未達CR：他に検証余地があるか判断（10個試してもダメなら停止）</li>
+    <li>FN移行率が低いCR：要因はCR or ファネル or LP？</li>
+    <li>停止判断：CPA未達 + 検証済み + 改善余地なし の3つが揃った時</li>
+    <li>停止する場合は上書きせず削除（最適化リセット防止）</li>
+    <li>疲弊が見えてきたら延命ではなく次のセットを育て始める</li>
+  </ul>
+
+  <h3>LP改善チェック <span class="new-badge">NEW</span></h3>
+  <ul class="checklist">
+    <li>CTAボタンにLINEアイコン・「LINE登録する」文言は入っているか</li>
+    <li>登録手順セクション（2ステップのスクショ付き）は入っているか</li>
+    <li>ファーストビューCTAはスクロール移動設定になっているか（クリック中対策）</li>
+    <li>LPの訴求がネガティブな金銭訴求になっていないか（なっているなら変更）</li>
+    <li>売れていない場合：LPをライト化するのではなくディープ化する方向で検討</li>
+    <li>現金・紙幣の画像は使っていないか（審査リスク）</li>
+    <li>金額の確約表現（「必ず〇万円稼げる」）は使っていないか</li>
+  </ul>
+
+  <h3>ヒアリング前 <span class="update-badge">更新</span></h3>
+  <ul class="checklist">
+    <li>ターゲット像の深掘り質問（C〜F）を準備</li>
+    <li>シミュレーション表を用意（数値提案の準備・先出しで合意形成）</li>
+    <li>準備物リストを先送付（アカウント・LP・URL・タグ挿入可否）</li>
+    <li>審査リスクのジャブ打ちトークを用意</li>
+    <li>競合広告リサーチ（Facebookライブラリ確認）</li>
+    <li>プロモーターの意図・ターゲット像・ファネル構成を確認</li>
+    <li>デッドライン（予算上限・判断時期）を初回ですり合わせる</li>
+  </ul>
+
+  <hr>
+  <div class="highlight-box info">
+    <p style="font-size:13px;"><strong>更新履歴：</strong> v2（2026年4月）— 杉江コンサル全15回の知見を統合。LP戦略・新規案件立ち上げ・アルゴリズム最新情報・乖離対策・アンケート活用・デッドライン設定を新規追加。</p>
+  </div>
+</section>
+
+</div>
+
+<script>
+function show(id, link) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  link.classList.add('active');
+  event.preventDefault();
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
